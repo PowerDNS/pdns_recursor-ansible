@@ -2,25 +2,42 @@
 
 **Topics**
 
+- <a href="#v2-3-0">v2\.3\.0</a>
+    - <a href="#minor-changes">Minor Changes</a>
+    - <a href="#bugfixes">Bugfixes</a>
 - <a href="#v2-2-0">v2\.2\.0</a>
     - <a href="#documentation-changes">Documentation Changes</a>
-    - <a href="#minor-changes">Minor Changes</a>
+    - <a href="#minor-changes-1">Minor Changes</a>
     - <a href="#breaking-changes--porting-guide">Breaking Changes / Porting Guide</a>
     - <a href="#removed-features-previously-deprecated">Removed Features \(previously deprecated\)</a>
-    - <a href="#bugfixes">Bugfixes</a>
+    - <a href="#bugfixes-1">Bugfixes</a>
 - <a href="#v2-1-0">v2\.1\.0</a>
     - <a href="#documentation-changes-1">Documentation Changes</a>
     - <a href="#major-changes">Major Changes</a>
-    - <a href="#minor-changes-1">Minor Changes</a>
+    - <a href="#minor-changes-2">Minor Changes</a>
     - <a href="#breaking-changes--porting-guide-1">Breaking Changes / Porting Guide</a>
-    - <a href="#bugfixes-1">Bugfixes</a>
+    - <a href="#bugfixes-2">Bugfixes</a>
 - <a href="#v2-0-0">v2\.0\.0</a>
     - <a href="#major-changes-1">Major Changes</a>
-    - <a href="#minor-changes-2">Minor Changes</a>
+    - <a href="#minor-changes-3">Minor Changes</a>
     - <a href="#breaking-changes--porting-guide-2">Breaking Changes / Porting Guide</a>
     - <a href="#removed-features-previously-deprecated-1">Removed Features \(previously deprecated\)</a>
-    - <a href="#bugfixes-2">Bugfixes</a>
+    - <a href="#bugfixes-3">Bugfixes</a>
 This changelog describes changes after version 1\.8\.0\.
+
+<a id="v2-3-0"></a>
+## v2\.3\.0
+
+<a id="minor-changes"></a>
+### Minor Changes
+
+* add <code>pdns\_rec\_config\_check\_prefix</code>\, the command prefix of the configuration check\. It defaults to <code>setpriv</code> as <code>pdns\_rec\_user</code> and <code>pdns\_rec\_file\_group</code> without supplementary groups \(<code>chroot \-u \-g \-G</code> on FreeBSD\)\; an empty list restores the run as root \([https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/270](https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/270)\)\.
+* tag the service status tasks <code>config</code> and <code>service</code>\, so <code>\-\-tags config</code> also applies the desired service state \([https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/272](https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/272)\)\.
+
+<a id="bugfixes"></a>
+### Bugfixes
+
+* run <code>pdns\_recursor \-\-config\=check</code> as the daemon account instead of root\. The check rewrites <code>webservice\.api\_dir/apizones</code> owned by its caller\, so a run as root left the file <code>root\:root</code> \(mode 0600 or 0640 under a hardened 077 or 027 umask\) and the daemon\, which drops privileges\, could not read it on the next start\. Hosts that already hold a root\-owned file need a one\-time <code>chown</code> \([https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/270](https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/270)\)\.
 
 <a id="v2-2-0"></a>
 ## v2\.2\.0
@@ -34,7 +51,7 @@ This changelog describes changes after version 1\.8\.0\.
 * document the handler behaviour and the multi\-instance usage in the README \([https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/264](https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/264)\)\.
 * document the role tags\, the check mode support \(converged hosts only\) and the package/service state variables in the README \([https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/263](https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/263)\)\.
 
-<a id="minor-changes"></a>
+<a id="minor-changes-1"></a>
 ### Minor Changes
 
 * add <code>incoming\.reuseport</code>\, <code>outgoing\.source\_address</code>\, <code>recursor\.extended\_resolution\_errors</code>\, <code>recursor\.threads</code> and <code>recursor\.max\_mthreads</code> to the baseline configuration the role merges <code>pdns\_rec\_config</code> over \([https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/268](https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/268)\)\.
@@ -62,7 +79,7 @@ This changelog describes changes after version 1\.8\.0\.
 
 * stop testing the <code>rec\-master</code> repository and the 5\.1 series\, and test the three most recent release series instead\. The <code>pdns\_rec\_powerdns\_repo\_master</code> and <code>pdns\_rec\_powerdns\_repo\_51</code> presets are unchanged and still usable \([https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/266](https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/266)\)\.
 
-<a id="bugfixes"></a>
+<a id="bugfixes-1"></a>
 ### Bugfixes
 
 * correct the FreeBSD service name\, configuration directory and daemon path\. The rc script is <code>pdns\_recursor</code>\, the configuration lives in <code>/usr/local/etc/pdns</code> and the daemon is <code>/usr/local/sbin/pdns\_recursor</code>\, following the <code>dns/powerdns\-recursor</code> port\. The configuration check no longer hardcodes <code>/usr/sbin</code> \([https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/266](https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/266)\)\.
@@ -99,7 +116,7 @@ This changelog describes changes after version 1\.8\.0\.
 
 * add type\-normalizing Jinja2 macro to <code>recursor\.conf\.j2</code> that automatically converts stringified integers\, floats\, booleans\, and lists to their native YAML types when rendering the configuration \([https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/245](https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/245)\)\.
 
-<a id="minor-changes-1"></a>
+<a id="minor-changes-2"></a>
 ### Minor Changes
 
 * add <code>pdns\_rec\_package\_state</code> variable to allow controlling the desired state of the PowerDNS Recursor packages \(present\, latest\, or absent\) \([https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/245](https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/245)\)\.
@@ -115,7 +132,7 @@ This changelog describes changes after version 1\.8\.0\.
 * the <code>apt\_repo</code> and <code>gpg\_key\_id</code> keys are no longer used in custom repository definitions\; use <code>apt\_version</code> and <code>gpg\_key</code> instead \([https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/245](https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/245)\)\.
 * the <code>powerdns\-recursor\.sources\.j2</code> template has been removed \([https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/245](https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/245)\)\.
 
-<a id="bugfixes-1"></a>
+<a id="bugfixes-2"></a>
 ### Bugfixes
 
 * fix <code>recursor\.conf\.j2</code> template to coerce <code>AnsibleVaultEncryptedUnicode</code> values to plain strings before type\-normalisation\, allowing <code>\!vault</code> encrypted values to be used directly inside configuration dicts \([https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/245](https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/245)\)\.
@@ -135,7 +152,7 @@ This changelog describes changes after version 1\.8\.0\.
 * switched Debian\-based platforms to deb822\-style APT repositories \(requires Ansible \>\= 2\.15\)\. Inspired by \@l00d3r in [https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/213](https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/213) and \@lpmhouben in [https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/218](https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/218) \([https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/234](https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/234)\)\.
 * updated Molecule test configuration files to YAML \([https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/234](https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/234)\)\.
 
-<a id="minor-changes-2"></a>
+<a id="minor-changes-3"></a>
 ### Minor Changes
 
 * added the ability to mask the service\. Useful for multi\-instance Recursor deployments \([https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/234](https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/234)\)\.
@@ -151,7 +168,7 @@ This changelog describes changes after version 1\.8\.0\.
 
 * removed variables pdns\_rec\_custom\_config\, pdns\_rec\_config\_from\_files\, and pdns\_rec\_config\_from\_files\_dir\_mode \([https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/234](https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/234)\)\.
 
-<a id="bugfixes-2"></a>
+<a id="bugfixes-3"></a>
 ### Bugfixes
 
 * fixed Molecule DNS resolution tests by ensuring the dnspython library is installed on hosts \([https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/234](https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/234)\)\.

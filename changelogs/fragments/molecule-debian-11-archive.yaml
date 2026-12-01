@@ -1,3 +1,0 @@
----
-trivial:
-- 'point the Debian 11 molecule image at ``archive.debian.org``; the end-of-life release left the main mirrors and ``apt-get install`` failed with ``404 Not Found`` while building the image (https://github.com/PowerDNS/pdns_recursor-ansible/pull/XXX).'
