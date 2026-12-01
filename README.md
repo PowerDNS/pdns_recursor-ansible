@@ -135,6 +135,16 @@ pdns_rec_file_group: "{{ default_pdns_file_group }}"
 User and group owning the configuration files and directories.
 
 ```yaml
+pdns_rec_config_check_prefix: ["setpriv", "--reuid=<pdns_rec_user>", "--regid=<pdns_rec_file_group>", "--clear-groups"]
+```
+
+Command that the configuration check (`pdns_recursor --config=check`) runs under, as a list.
+The check writes into `webservice.api_dir`, so it runs as the account and group of the daemon:
+run as root, it leaves root-owned files there that the daemon cannot read under a umask of 027
+or stricter. The default is `setpriv`, and on FreeBSD `chroot -u <user> -g <group> -G <group> /`.
+An empty list runs the check as root.
+
+```yaml
 pdns_rec_service_name: "pdns-recursor"
 ```
 

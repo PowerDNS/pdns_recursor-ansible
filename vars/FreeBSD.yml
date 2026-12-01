@@ -11,6 +11,17 @@ default_pdns_rec_package_name: powerdns-recursor
 # The rc script is named after the port, not after the systemd unit.
 default_pdns_rec_service_name: pdns_recursor
 
+# FreeBSD has no setpriv(1); chroot(8) into / switches user and groups.
+default_pdns_rec_config_check_prefix:
+  - chroot
+  - -u
+  - "{{ pdns_rec_user }}"
+  - -g
+  - "{{ pdns_rec_file_group }}"
+  - -G
+  - "{{ pdns_rec_file_group }}"
+  - /
+
 # The daemon is installed under PREFIX.
 default_pdns_rec_bin_path: /usr/local/sbin/pdns_recursor
 

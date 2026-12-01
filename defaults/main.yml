@@ -63,6 +63,17 @@ pdns_rec_group: "{{ default_pdns_rec_group }}"
 pdns_rec_file_owner: root
 pdns_rec_file_group: "{{ default_pdns_rec_file_group }}"
 
+# Command that the configuration check runs under. The check writes into
+# webservice.api_dir, so it must run as the account and group of the daemon.
+# Run as root, it leaves root-owned files there, unreadable to the daemon under
+# a umask of 027 or stricter. An empty list runs the check as root.
+# --clear-groups, not --groups=<name>: setpriv of util-linux 2.32 (EL8) takes
+# numeric GIDs only there, and the egid set by --regid is already the file group.
+pdns_rec_config_check_prefix: >-
+  {{ default_pdns_rec_config_check_prefix
+     | default(['setpriv', '--reuid=' ~ pdns_rec_user, '--regid=' ~ pdns_rec_file_group,
+                '--clear-groups']) }}
+
 # Name of the PowerDNS Service
 pdns_rec_service_name: "{{ default_pdns_rec_service_name | default('pdns-recursor') }}"
 # Name of the PowerDNS binary.
