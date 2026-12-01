@@ -2,4 +2,4 @@
 bugfixes:
 - 'run ``pdns_recursor --config=check`` as the daemon account instead of root. The check rewrites ``webservice.api_dir/apizones`` owned by its caller, so a run as root left the file ``root:root`` (mode 0600 or 0640 under a hardened 077 or 027 umask) and the daemon, which drops privileges, could not read it on the next start. Hosts that already hold a root-owned file need a one-time ``chown`` (https://github.com/PowerDNS/pdns_recursor-ansible/pull/XXX).'
 minor_changes:
-- 'add ``pdns_rec_config_check_prefix``, the command prefix of the configuration check. It defaults to ``setpriv`` as ``pdns_rec_user`` and ``pdns_rec_file_group`` (``chroot -u -g -G`` on FreeBSD); an empty list restores the run as root (https://github.com/PowerDNS/pdns_recursor-ansible/pull/XXX).'
+- 'add ``pdns_rec_config_check_prefix``, the command prefix of the configuration check. It defaults to ``setpriv`` as ``pdns_rec_user`` and ``pdns_rec_file_group`` without supplementary groups (``chroot -u -g -G`` on FreeBSD); an empty list restores the run as root (https://github.com/PowerDNS/pdns_recursor-ansible/pull/XXX).'

@@ -135,7 +135,7 @@ pdns_rec_file_group: "{{ default_pdns_file_group }}"
 User and group owning the configuration files and directories.
 
 ```yaml
-pdns_rec_config_check_prefix: ["setpriv", "--reuid=<pdns_rec_user>", "--regid=<pdns_rec_file_group>", "--groups=<pdns_rec_file_group>"]
+pdns_rec_config_check_prefix: ["setpriv", "--reuid=<pdns_rec_user>", "--regid=<pdns_rec_file_group>", "--clear-groups"]
 ```
 
 Command that the configuration check (`pdns_recursor --config=check`) runs under, as a list.
