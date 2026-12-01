@@ -156,9 +156,10 @@
     - name: Validate PowerDNS Recursor configuration
       when: not ansible_check_mode
       become: true
-      become_user: "{{ pdns_rec_file_owner }}"
       vars:
         _cfg_name: "{{ ('@' in pdns_rec_service_name) | ternary((pdns_rec_service_name.split('@') | last), '') }}"
       ansible.builtin.command:
-        cmd: "{{ pdns_rec_bin_path }} --config=check{{ (_cfg_name | length > 0) | ansible.builtin.ternary(' --config-name=' ~ _cfg_name, '') }}"
+        argv: >-
+          {{ pdns_rec_config_check_prefix + [pdns_rec_bin_path, '--config=check']
+             + (['--config-name=' ~ _cfg_name] if _cfg_name | length > 0 else []) }}
       changed_when: false
