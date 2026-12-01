@@ -90,6 +90,7 @@
          or (_pdns_rec_service_override_removed is defined and _pdns_rec_service_override_removed.changed) }}
   when: ansible_facts.service_mgr == 'systemd'
   tags:
+    - config
     - service
 
 # FreeBSD has no systemd, so the generic module drives its rc.d scripts. Masking
@@ -101,6 +102,7 @@
     enabled: "{{ pdns_rec_service_enabled }}"
   when: ansible_facts.service_mgr != 'systemd'
   tags:
+    - config
     - service
 
 - name: Flush the handlers

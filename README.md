@@ -348,11 +348,14 @@ Tags for `--tags` / `--skip-tags`:
 - `repository`: repo and GPG key setup, APT pinning, removal of stale versioned repo files.
 - `install`: package installation and removal.
 - `config`: config file and directories, additional files, systemd overrides, validation.
-- `service`: service state.
+- `service`: service state and related handlers.
 - `always`: OS variable import.
 
 The repository tasks and the fact deriving the repository name are tagged both `install` and
 `repository`, so `--tags install` also sets up the repository it needs.
+
+The service state tasks are tagged `config` and `service`: `--tags config` also applies the
+desired service state, and `--skip-tags config,service` leaves it alone and only installs.
 
 Contributors: tags belong on the tasks inside `install-{{ ansible_system }}.yml`, `configure.yml`
 and `repo-*.yml`, not only on the `include_tasks` in `tasks/main.yml`. A dynamic `include_tasks`
