@@ -266,3 +266,13 @@ releases:
     - molecule-debian-11-archive.yaml
     - service-tag-to-config.yaml
     release_date: '2026-12-01'
+  2.3.1:
+    changes:
+      bugfixes:
+      - install EPEL on RedHat-family hosts that use the distribution packages (``pdns_rec_install_repo``
+        empty) when ``pdns_rec_install_epel`` is true, the default. The EPEL tasks
+        only ran as part of the custom repository setup, so a package that comes from
+        EPEL was not found (https://github.com/PowerDNS/pdns_recursor-ansible/pull/274).
+    fragments:
+    - install-epel-with-distribution-packages.yaml
+    release_date: '2026-12-02'
