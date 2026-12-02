@@ -27,6 +27,16 @@
     - install
     - repository
 
+- name: Install EPEL when using distribution packages
+  ansible.builtin.include_tasks: epel-RedHat.yml
+  when:
+    - ansible_facts.os_family == 'RedHat'
+    - pdns_rec_install_repo | length == 0
+    - pdns_rec_package_state != 'absent'
+  tags:
+    - install
+    - repository
+
 - name: Include OS specific repo tasks
   ansible.builtin.include_tasks: repo-{{ ansible_facts.os_family }}.yml
   when: pdns_rec_install_repo | length > 0

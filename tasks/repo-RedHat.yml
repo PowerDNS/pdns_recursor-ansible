@@ -17,28 +17,8 @@
         state: absent
       loop: "{{ _pdns_rec_version_suffixed_repo_files.files | map(attribute='path') | list }}"
 
-    - name: Install epel-release package depending on OS
-      when: pdns_rec_install_epel
-      block:
-        - name: Install epel-release on CentOS
-          ansible.builtin.package:
-            name: epel-release
-            state: present
-          when: ansible_facts.distribution in [ 'CentOS', 'Rocky', 'AlmaLinux' ]
-
-        - name: Install epel-release on RHEL
-          ansible.builtin.package:
-            name: https://dl.fedoraproject.org/pub/epel/epel-release-latest-{{ ansible_facts.distribution_major_version }}.noarch.rpm
-            state: present
-          when: ansible_facts.distribution in [ 'RedHat' ]
-
-        - name: Install epel-release on OracleLinux
-          ansible.builtin.package:
-            name:
-              - oracle-epel-release-el{{ ansible_facts.distribution_major_version }}
-              - hostname
-            state: present
-          when: ansible_facts.distribution in [ 'OracleLinux' ]
+    - name: Install EPEL repositories
+      ansible.builtin.include_tasks: epel-RedHat.yml
 
     - name: Install yum-plugin-priorities
       ansible.builtin.package:
