@@ -15,7 +15,10 @@
     - name: Prefix the version of the PowerDNS Recursor package with the correct separator
       ansible.builtin.set_fact:
         _pdns_rec_package_version: -{{ pdns_rec_package_version }}
-      when: pdns_rec_package_version | length > 0
+      # A removal names the bare package, so it finds whichever version is installed.
+      when:
+        - pdns_rec_package_version | length > 0
+        - pdns_rec_package_state != 'absent'
 
     - name: Install the PowerDNS Recursor
       ansible.builtin.package:

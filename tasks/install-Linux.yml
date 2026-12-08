@@ -3,8 +3,11 @@
   tags:
     - install
   block:
+    # A removal names the bare package, so it finds whichever version is installed.
     - name: Set package version facts
-      when: pdns_rec_package_version | length > 0
+      when:
+        - pdns_rec_package_version | length > 0
+        - pdns_rec_package_state != 'absent'
       block:
         - name: Prefix the version of the PowerDNS Recursor package with the correct separator on RedHat
           ansible.builtin.set_fact:
