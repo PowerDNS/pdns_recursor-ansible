@@ -97,7 +97,7 @@ The name of the PowerDNS Recursor package, `pdns-recursor` on RedHat-like Debian
 pdns_rec_package_version: ""
 ```
 
-Optionally, allow to set a specific version of the PowerDNS Recursor package to be installed.
+Optionally, allow to set a specific version of the PowerDNS Recursor package to be installed. The version is ignored when `pdns_rec_package_state` is `"absent"`: the removal names the bare package, so it finds whichever version is installed.
 
 ```yaml
 pdns_rec_package_state: "present"
