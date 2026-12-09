@@ -81,11 +81,13 @@ The roles also supports custom repositories
 It is also possible to install the PowerDNS Recursor from custom repositories as demonstrated in the example above.
 
 ```yaml
-pdns_rec_install_epel: true
+pdns_rec_install_epel: "{{ pdns_rec_install_repo | length > 0 }}"
 ```
 
-By default, install EPEL to satisfy some PowerDNS Recursor dependencies like `protobuf`.
-To skip the installation of EPEL set `pdns_rec_install_epel` to `False`.
+Install the EPEL repository on RedHat-family distributions. By default EPEL is installed only together
+with a PowerDNS repository (`pdns_rec_install_repo` set), to satisfy dependencies of its packages like `protobuf`.
+With the distribution packages (`pdns_rec_install_repo` empty) EPEL is left alone; set `pdns_rec_install_epel` to `true`
+to install the packages from EPEL. Set it to `false` to never install EPEL.
 
 ```yaml
 pdns_rec_package_name: "{{ default_pdns_rec_package_name }}"
