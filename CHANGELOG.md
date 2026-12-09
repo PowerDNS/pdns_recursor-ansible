@@ -2,6 +2,8 @@
 
 **Topics**
 
+- <a href="#v2-4-0">v2\.4\.0</a>
+    - <a href="#breaking-changes--porting-guide">Breaking Changes / Porting Guide</a>
 - <a href="#v2-3-2">v2\.3\.2</a>
     - <a href="#bugfixes">Bugfixes</a>
 - <a href="#v2-3-1">v2\.3\.1</a>
@@ -12,22 +14,30 @@
 - <a href="#v2-2-0">v2\.2\.0</a>
     - <a href="#documentation-changes">Documentation Changes</a>
     - <a href="#minor-changes-1">Minor Changes</a>
-    - <a href="#breaking-changes--porting-guide">Breaking Changes / Porting Guide</a>
+    - <a href="#breaking-changes--porting-guide-1">Breaking Changes / Porting Guide</a>
     - <a href="#removed-features-previously-deprecated">Removed Features \(previously deprecated\)</a>
     - <a href="#bugfixes-3">Bugfixes</a>
 - <a href="#v2-1-0">v2\.1\.0</a>
     - <a href="#documentation-changes-1">Documentation Changes</a>
     - <a href="#major-changes">Major Changes</a>
     - <a href="#minor-changes-2">Minor Changes</a>
-    - <a href="#breaking-changes--porting-guide-1">Breaking Changes / Porting Guide</a>
+    - <a href="#breaking-changes--porting-guide-2">Breaking Changes / Porting Guide</a>
     - <a href="#bugfixes-4">Bugfixes</a>
 - <a href="#v2-0-0">v2\.0\.0</a>
     - <a href="#major-changes-1">Major Changes</a>
     - <a href="#minor-changes-3">Minor Changes</a>
-    - <a href="#breaking-changes--porting-guide-2">Breaking Changes / Porting Guide</a>
+    - <a href="#breaking-changes--porting-guide-3">Breaking Changes / Porting Guide</a>
     - <a href="#removed-features-previously-deprecated-1">Removed Features \(previously deprecated\)</a>
     - <a href="#bugfixes-5">Bugfixes</a>
 This changelog describes changes after version 1\.8\.0\.
+
+<a id="v2-4-0"></a>
+## v2\.4\.0
+
+<a id="breaking-changes--porting-guide"></a>
+### Breaking Changes / Porting Guide
+
+* <code>pdns\_rec\_install\_epel</code> defaults to <code>true</code> only when <code>pdns\_rec\_install\_repo</code> is set\. With the distribution packages EPEL is no longer installed unless <code>pdns\_rec\_install\_epel</code> is set to <code>true</code>\, which is needed where the packages come from EPEL \([https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/278](https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/278)\)\.
 
 <a id="v2-3-2"></a>
 ## v2\.3\.2
@@ -88,7 +98,7 @@ This changelog describes changes after version 1\.8\.0\.
 * rework apt and dnf repo file creation to stop using version suffixed file names which are not cleaned up on version changes \([https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/258](https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/258)\)
 * rewrite the duplicate test that decides whether <code>webservice\.api\_dir</code> needs an entry of its own\, from a membership test against a concatenated list to two separate comparisons\. The result is the same directory list\; the concatenation made <code>ansible\-lint</code> 26 fail the repository with a <code>jinja\[invalid\]</code> violation\, <code>can only concatenate str \(not \"list\"\) to str</code>\, because the rule renders the referenced variable to a string before evaluating the expression \([https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/269](https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/269)\)\.
 
-<a id="breaking-changes--porting-guide"></a>
+<a id="breaking-changes--porting-guide-1"></a>
 ### Breaking Changes / Porting Guide
 
 * require ansible\-core 2\.16 or newer\. Support for 2\.15 is dropped\, and Enterprise Linux 8 targets must be managed with 2\.16 because their system Python is 3\.6 \([https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/266](https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/266)\)\.
@@ -144,7 +154,7 @@ This changelog describes changes after version 1\.8\.0\.
 * normalize <code>ansible\_architecture</code> to lowercase when mapping to APT architecture names to handle inconsistent facts \([https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/245](https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/245)\)\.
 * use Ansible Vault for the webservice <code>api\_key</code> in molecule test variables to verify that vaulted values are correctly decrypted and rendered into the configuration file \([https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/245](https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/245)\)\.
 
-<a id="breaking-changes--porting-guide-1"></a>
+<a id="breaking-changes--porting-guide-2"></a>
 ### Breaking Changes / Porting Guide
 
 * Ubuntu 20\.04 has been removed from molecule test scenarios \([https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/245](https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/245)\)\.
@@ -177,7 +187,7 @@ This changelog describes changes after version 1\.8\.0\.
 
 * added the ability to mask the service\. Useful for multi\-instance Recursor deployments \([https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/234](https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/234)\)\.
 
-<a id="breaking-changes--porting-guide-2"></a>
+<a id="breaking-changes--porting-guide-3"></a>
 ### Breaking Changes / Porting Guide
 
 * minimum supported Ansible version is 2\.15 \([https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/234](https\://github\.com/PowerDNS/pdns\_recursor\-ansible/pull/234)\)\.
