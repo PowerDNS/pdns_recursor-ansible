@@ -276,3 +276,13 @@ releases:
     fragments:
     - install-epel-with-distribution-packages.yaml
     release_date: '2026-12-02'
+  2.3.2:
+    changes:
+      bugfixes:
+      - drop the ``pdns_rec_package_version`` pin when ``pdns_rec_package_state``
+        is ``absent``. The removal asked the package manager for that exact version,
+        so on a host running another version the package stayed and the task reported
+        ``ok`` (https://github.com/PowerDNS/pdns_recursor-ansible/pull/276).
+    fragments:
+    - package-version-absent.yaml
+    release_date: '2026-12-08'
