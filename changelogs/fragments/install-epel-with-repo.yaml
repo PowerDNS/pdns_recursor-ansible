@@ -1,3 +1,0 @@
----
-breaking_changes:
-- '``pdns_rec_install_epel`` defaults to ``true`` only when ``pdns_rec_install_repo`` is set. With the distribution packages EPEL is no longer installed unless ``pdns_rec_install_epel`` is set to ``true``, which is needed where the packages come from EPEL.'
